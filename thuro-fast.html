@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Thuro Design form, fast embed code</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f6f5f2;color:#222}
+header{padding:20px 5%}nav a{margin-right:16px}main{background:#fff;min-height:300px}
+#timing{font:13px/1.6 ui-monospace,monospace;background:#111;color:#cfc;padding:10px 5%;margin:0;white-space:pre-wrap;position:sticky;top:0;z-index:5}
+iframe.site{width:100%;height:2400px;border:0;display:block}</style></head><body><header><h1>Thuro Design form, fast embed code</h1><p>Real customer form. Do not submit.</p><nav><a href="index.html">Start</a><a href="demo-fast.html">Demo form, fast embed</a><a href="demo-current.html">Demo form, current embed</a><a href="thuro-fast.html">Thuro form, fast embed</a><a href="thuro-original.html">Thuro live page</a></nav></header><pre id="timing"></pre><main>
+<iframe src="https://thurodesign.hbportal.co/embed/6aba980e8f74a1ee8d0c94f4?hb_embed=2&amp;hb_cid=5f3535d2cdfbba05a4e8d5d0" data-hb-lead-form="6aba980e8f74a1ee8d0c94f4" title="Contact form" height="700" style="width:90%;margin:5%;border:0;border-radius:4px"></iframe><script async src="https://widget.honeybook.com/assets_users_production/websiteplacements/lead-form-embed.v1.js"></script>
+</main><script>
+(function () {
+  var first = null, count = 0, box = document.getElementById('timing');
+  function show(last) {
+    box.textContent = 'page start to first form message: ' + (first === null ? 'waiting...' : first + ' ms') +
+      '   | form messages: ' + count + (last ? '   | last: ' + last : '');
+  }
+  show();
+  window.addEventListener('message', function (event) {
+    var hbEvent = event.data && event.data.hbEvent;
+    if (!hbEvent || !hbEvent.type) { return; }
+    count++;
+    if (first === null) { first = Math.round(performance.now()); }
+    show(hbEvent.type + (hbEvent.height ? ' ' + hbEvent.height + 'px' : ''));
+  });
+})();
+</script></body></html>
